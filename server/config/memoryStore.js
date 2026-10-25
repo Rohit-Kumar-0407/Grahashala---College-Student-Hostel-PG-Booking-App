@@ -157,7 +157,33 @@ const memoryStore = {
     this.submissions = new MemoryCollection('submissions');
     this.messages = new MemoryCollection('messages');
     this.clickLogs = new MemoryCollection('clickLogs');
+    this.hydrateFromSeed();
+  },
+
+  hydrateFromSeed() {
+    try {
+      const fs = require('fs');
+      const path = require('path');
+      const seedFile = path.join(__dirname, '../seeds/seedData.json');
+      if (fs.existsSync(seedFile)) {
+        const raw = fs.readFileSync(seedFile, 'utf-8');
+        const data = JSON.parse(raw);
+        if (data.categories?.length && this.categories.data.length === 0) {
+          this.categories.data = data.categories.map((c) => ({ ...c }));
+        }
+        if (data.products?.length && this.products.data.length === 0) {
+          this.products.data = data.products.map((p) => ({ ...p }));
+        }
+        if (data.users?.length && this.users.data.length === 0) {
+          this.users.data = data.users.map((u) => ({ ...u }));
+        }
+      }
+    } catch (e) {
+      // Ignore hydration errors
+    }
   },
 };
+
+memoryStore.hydrateFromSeed();
 
 module.exports = memoryStore;
