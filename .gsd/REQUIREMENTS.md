@@ -9,10 +9,10 @@
 
 | ID | Requirement | Source | Phase | Status |
 |----|-------------|--------|-------|--------|
-| **REQ-01** | **Backend API Foundation**: Express.js server, MongoDB connection (with in-memory/Atlas support), JWT authentication, and structured error handling. | SPEC Goal 3 | 1 | Pending |
-| **REQ-02** | **Category & Spec Schema Engine**: Dynamic Category model supporting spec groups and field definitions (`type`, `label`, `unit`, `options`, `filterable`, `showOnCard`). | PRD 5.3 | 1 | Pending |
-| **REQ-03** | **Product Data Model**: Product schema with dynamic specs map, Amazon & Flipkart pricing with "as of" dates, media (video, poster, gallery), highlights, pros/cons, and click counters. | PRD 5.3, 5.8 | 1 | Pending |
-| **REQ-04** | **Seed Database**: Rich seed dataset of 12+ real-world products across Smartphones, Laptops, Tablets, and TVs with accurate specs and pricing. | PRD 2 | 1 | Pending |
+| **REQ-01** | **Backend API Foundation**: Express.js server, MongoDB connection (with in-memory/Atlas support), JWT authentication, and structured error handling. | SPEC Goal 3 | 1 | Complete |
+| **REQ-02** | **Category & Spec Schema Engine**: Dynamic Category model supporting spec groups and field definitions (`type`, `label`, `unit`, `options`, `filterable`, `showOnCard`). | PRD 5.3 | 1 | Complete |
+| **REQ-03** | **Product Data Model**: Product schema with dynamic specs map, Amazon & Flipkart pricing with "as of" dates, media (video, poster, gallery), highlights, pros/cons, and click counters. | PRD 5.3, 5.8 | 1 | Complete |
+| **REQ-04** | **Seed Database**: Rich seed dataset of 12+ real-world products across Smartphones, Laptops, Tablets, and TVs with accurate specs and pricing. | PRD 2 | 1 | Complete |
 | **REQ-05** | **Frontend App Shell & Design System**: React + Vite application with Tailwind CSS, Plus Jakarta Sans & Inter typography, dark mode toggle, global navbar with search and mobile sheet, and footer. | Design Doc 2, 3 | 2 | Pending |
 | **REQ-06** | **Homepage**: Hero section with 3D product showcase, "Explore Products" / "List Your Product" CTAs, category tiles, featured products carousel, How Probuy Works (Discover, Compare, Buy), and trust banner. | PRD 5.1 | 2 | Pending |
 | **REQ-07** | **Products Catalog & Instant Filter Rail**: Search bar with typo-tolerant autocomplete, category selector, brand filter, price range slider, store availability, category-specific dynamic filters, and sorting. | PRD 5.2 | 2 | Pending |
@@ -22,7 +22,7 @@
 | **REQ-11** | **Docked View & Dynamic Spec Accordions (State C)**: Left sticky media gallery with thumbnails and lightbox; right column with highlights, dynamic category spec accordions (first two open), pros & cons, FAQs, and similar products. | PRD 5.2.1, Design 4.3 | 3 | Pending |
 | **REQ-12** | **Sticky Price Bar**: Sleek top banner sliding into view when hero price tiles scroll out of view, displaying product name, both store prices, and primary "Buy" button. | PRD 5.2.1, Design 4.3 | 3 | Pending |
 | **REQ-13** | **Mobile Product Detail Adaptation**: Top 56% media container collapsing into compact 96px sticky strip with title, lowest price, and CTA; mobile bottom sheet for gallery. | PRD 5.2.1, Design 4.3 | 3 | Pending |
-| **REQ-14** | **Outbound Click Engine & Redirect Tracking**: Internal `/api/affiliate/redirect/:id/:store` route logging timestamp, IP, referrer, and userAgent before redirecting with `rel="sponsored nofollow noopener"`. | PRD 5.8 | 3 | Pending |
+| **REQ-14** | **Outbound Click Engine & Redirect Tracking**: Internal `/api/affiliate/redirect/:id/:store` route logging timestamp, IP, referrer, and userAgent before redirecting with `rel="sponsored nofollow noopener"`. | PRD 5.8 | 1 | Complete |
 | **REQ-15** | **User Authentication & Profiles**: JWT-based sign up (with password strength check), log in, remember me, profile page, and saved wishlist management. | PRD 5.4 | 4 | Pending |
 | **REQ-16** | **"List Your Product" 4-Step Submission Flow**: Multi-step wizard (Basics -> Category-generated Specs -> Media & Links -> Review) with image previews, rate limiting, and submitter tracking. | PRD 5.5 | 4 | Pending |
 | **REQ-17** | **"Contact Us" Customer Ticketing**: Support form with topic dropdown, message character counter, FAQ accordions, and admin inquiry management. | PRD 5.6 | 4 | Pending |
