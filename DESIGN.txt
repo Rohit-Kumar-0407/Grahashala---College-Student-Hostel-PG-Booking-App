@@ -1,0 +1,329 @@
+
+--- Page 1 ---
+Probuy — Design Document (UX / UI)
+Probuy — Buy Fast, Buy Smart · Version 1.0 · October 20, 2026 · Document 2 of 3
+(companions: PRD, Tech Stack Document)
+1. Design principles
+1. Product first. The product is the hero. Chrome stays quiet so renders, video and prices
+stand out.
+2. Scan in seconds. Price, name and the three specs that matter are visible without
+scrolling or clicking.
+3. Honest by design. Prices carry timestamps, affiliate disclosure is visible, and nothing is
+disguised as an ad.
+4. Calm, confident motion. Motion explains change (the video shrinking into place) and
+never decorates.
+5. Mobile first. Most Indian shoppers arrive on a phone over 4G. Design for 360 px wide
+first, then scale up.
+6. Accessible by default. WCAG 2.2 AA, keyboard and screen-reader friendly, reduced-
+motion respected.
+2. Brand identity
+Name and line: Probuy — Buy Fast, Buy Smart.
+Voice: clear, friendly, plain. No hype, no fake urgency (avoid “Only 2 left!” unless the
+store data says so).
+Logo concept: lowercase wordmark “probuy” where the dot of a check mark sits inside
+a small bolt: the check says smart, the bolt says fast. Deliver as SVG in light, dark and
+single-colour versions.
+Imagery: product renders on a soft dark “stage” with a subtle radial light; real product
+photos on light neutral backgrounds.
+Probuy — Design Document (UX / UI)
+Page 1 of 11
+--- Page 2 ---
+2.1 Colour tokens
+Store colours are accents, not full buttons, until you have checked each marketplace’s
+brand guidelines. Buy buttons use Probuy’s primary colour with the store name in text.
+Verify every text and background pair with a contrast checker (target 4.5:1 for body text,
+3:1 for large text and UI).
+2.2 Typography
+Headings: Plus Jakarta Sans, 700 to 800. Body: Inter, 400 to 600. Both from Google
+Fonts with font-display: swap  and system-font fallbacks.
+Numbers and prices: Inter with font-variant-numeric: tabular-nums  so prices
+align.
+Scale (px): 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 · 48 · 60. Display and H1 use fluid clamp() .
+Body line-height 1.6, headings 1.15 to 1.25.
+2.3 Spacing, shape, elevation, icons
+4 px base unit; common steps 4, 8, 12, 16, 24, 32, 48, 64, 96.
+Radii: 8 (inputs, buttons), 12 (cards), 24 (hero media), 999 (chips).
+Token Light Dark Use
+--bg #FFFFFF #0B1020 Page background
+--surface #F3F5FA #131A2E Cards, panels
+--text #0B1020 #E8ECF8 Primary text
+--text-muted #5B6580 #9AA4C0 Secondary text
+--primary #4F46E5 #818CF8 Buttons, links, focus
+--accent #0F9F8F #2DD4BF “Best price”, success
+--warning #B45309 #FBBF24 Stale price notice
+--danger #DC2626 #F87171 Errors
+--store-amazon #FF9900 #FF9900 Small accent dot or border only
+--store-flipkart #2874F0 #5B9BFF Small accent dot or border only
+Probuy — Design Document (UX / UI)
+Page 2 of 11
+--- Page 3 ---
+Elevation: three levels (flat border, raised card, overlay). Prefer borders and tint in dark
+mode over heavy shadows.
+Icons: Lucide, 1.5 px stroke, 20 px default.
+3. Global layout
+Header (sticky, 64 px): logo at left; Home, Products, List Your Product, Contact Us in
+the centre; search icon (expands to a field), theme toggle, Log In (ghost button) and
+Sign Up (primary button) at right. Logged-in users see an avatar menu. On mobile: logo,
+search, menu button opening a full-screen sheet.
+Footer: about line and tagline; Products by category; Company (Contact, List Your
+Product); Legal (Terms, Privacy, Cookies, Affiliate Disclosure); disclosure sentence;
+social links.
+Grid: 12 columns on desktop (content max 1280 px, 24 px gutters), 8 on tablet, 4 on
+mobile (16 px margins).
+Breakpoints: 360 · 640 · 768 · 1024 · 1280 · 1536.
+Probuy — Design Document (UX / UI)
+Page 3 of 11
+--- Page 4 ---
+4. Page designs
+4.1 Home
++----------------------------------------------------------+
+| logo   Home Products List-Your-Product Contact   Log In  |
++----------------------------------------------------------+
+|  HERO                                                    |
+|  Buy Fast. Buy Smart.            [floating 3D device     |
+|  Compare Amazon and Flipkart      loop, muted, light]    |
+|  prices with 3D previews.                                |
+|  [Explore Products] [List Your Product]                  |
++----------------------------------------------------------+
+|  Shop by category:  [Mobiles] [Laptops] [Tablets] [TVs]  |
++----------------------------------------------------------+
+|  Featured products (horizontal scroll cards)             |
++----------------------------------------------------------+
+|  How it works:  1 Discover   2 Compare   3 Buy           |
++----------------------------------------------------------+
+|  Why Probuy: honest prices, plain specs, transparent     |
++----------------------------------------------------------+
+|  Band: Have a product? [List Your Product]               |
++----------------------------------------------------------+
+The hero uses a lightweight looping render (or an animated gradient if bandwidth is low)
+and must not delay the headline. Category tiles use large icons or renders with the
+product count. The explanation of Probuy appears in the hero sub-line plus the “How it
+works” and “Why Probuy” blocks.
+4.2 Products
+Top: page title, large search field with autocomplete (product thumbnail, name,
+category), result count, sort menu.
+Desktop: left filter rail (280 px) with collapsible groups (Category, Brand, Price slider,
+Availability, then category-specific filters). Grid of 4 columns (3 on tablet).
+Mobile: 2-column grid; “Filters” and “Sort” buttons open bottom sheets with an “Apply”
+button and result count.
+Applied filters appear as removable chips above the grid.
+Probuy — Design Document (UX / UI)
+Page 4 of 11
+--- Page 5 ---
++---------------------+
+| [image on stage]  ♡  |
+| Brand               |
+| Product name (2 ln) |
+| 6.7in | 12GB | 5000mAh |
+| From ₹  xx,xxx       |
+| (A) ₹  xx,xxx (F) ₹  xx,xxx |
+| [Best price: Flipkart] |
++---------------------+
+Cards are fully clickable, with a separate wishlist button. Skeleton cards show while
+loading. Empty state: friendly line, clear-filters button, popular categories.
+4.3 Product detail — the signature experience
+State A: Hero (scroll 0)
++-----------------------------+----------------------------+
+|                             |  Brand · Category          |
+|   3D ANIMATED VIDEO         |  Product Name (H1)         |
+|   50% width                 |  One-line tagline          |
+|   full height below header  |  +----------+ +----------+ |
+|   [pause] [sound]           |  | Amazon   | | Flipkart | |
+|                             |  | ₹  xx,xxx | | ₹  xx,xxx | |
+|                             |  | as of .. | | as of .. | |
+|                             |  | [Buy on] | | [Buy on] | |
+|                             |  +----------+ +----------+ |
+|                             |  Best price badge, share,  |
+|                             |  wishlist, disclosure line |
++-----------------------------+----------------------------+
+State C: Docked (after scroll)
+Probuy — Design Document (UX / UI)
+Page 5 of 11
+--- Page 6 ---
++---------------------+------------------------------------+
+| +-----------------+ |  Highlights (3 to 6 bullets)       |
+| |  SQUARE MEDIA   | |  Key-spec strip with icons         |
+| |  video / images | |  Overview                          |
+| +-----------------+ |  Spec groups (accordions)          |
+| [t][t][t][t][t]     |  Pros and cons                     |
+| sticky, left        |  FAQs, Report an issue             |
+|                     |  Similar products                  |
++---------------------+------------------------------------+
+  sticky price bar slides in at the top: name | A ₹  | F ₹  | Buy
+Scroll choreography (desktop, 1024 px and wider)
+Let p be scroll progress from 0 to 1 across the first 70% of the viewport height. The hero
+section is pinned until p = 1.
+The mapping from scroll to p is linear; easing is applied to the property values ( cubic-
+bezier(0.22, 1, 0.36, 1) ), so the motion feels weighty but never lags the finger.
+The video keeps playing through the transition. It is cropped with object-fit: cover
+around a focal point the admin can set, so the product stays visible in both shapes.
+Authoring guidance for videos: half a desktop screen is nearly square or portrait
+(about 720 × 836 on a 1440 × 900 display). Export the master as 1:1 (1080 × 1080) or 4:5
+with the product centred in the middle 70%. One master then serves hero, square
+Element At p = 0 At p = 1
+Media box width 50% of viewport min(40% of container, 560 px)
+Media box height viewport height minus
+header
+Equal to width (square)
+Media corner
+radius
+0 24 px
+Media position Flush left, top Left column, sticky at header height + 24
+px
+Price tiles Large, two across Move into the sticky price bar; tiles remain
+once in the content flow
+Descriptive
+content
+Hidden Fully visible; fades and rises in from p =
+0.35
+Probuy — Design Document (UX / UI)
+Page 6 of 11
+--- Page 7 ---
+dock and mobile.
+Scrolling back up reverses the transition exactly.
+Tablet and mobile (below 1024 px)
+Hero: media full width at about 56% of screen height, below it the product name and
+two price tiles side by side (stacked below 360 px).
+On scroll, the media collapses into a sticky strip: a 96 px square mini-player at left,
+product name and lowest price at centre, a “Buy” button at right. Tapping the mini-
+player expands the gallery in a bottom sheet.
+Content follows in a single column with the gallery thumbnails under the hero.
+Reduced motion and no-video cases
+With reduced motion enabled, or if JavaScript is unavailable, the page renders State C
+directly: square media at left, content at right, video paused with controls.
+If no video exists, State A shows a large image on the stage; if a 3D model exists, it
+appears as an interactive viewer with drag to rotate.
+Price tile anatomy and states
+Store name with accent dot, price (28 px, bold, tabular), optional strike-through MRP
+and percentage off (only when the store data supplies it), “as of 20 Oct, 10:30”, stock
+label, Buy on Amazon button with an external-link icon, and a micro-line “You will go to
+Amazon. Probuy may earn a commission.”
+States: live, manual, stale (older than 24 hours: amber note “Price may have changed”),
+unavailable (“Check on Amazon”), hidden (“Check price”), loading (skeleton).
+Best price badge appears on the lower of two in-stock, current prices.
+Key-spec strip (icons, by category)
+Smartphones: display size, chipset, RAM and storage, rear camera, battery.
+Laptops: processor, RAM, storage, screen, weight.
+Tablets: display, chipset, storage, battery, stylus support.
+TVs: screen size, panel type, resolution, refresh rate, smart OS.
+Spec groups: accordions with label/value rows (40/60 split), first two groups open by
+default, “Expand all” control, units always formatted (for example 5,000 mAh), booleans
+shown as Yes/No with an icon, long text truncated with “Read more”.
+Probuy — Design Document (UX / UI)
+Page 7 of 11
+--- Page 8 ---
+Gallery (the media carousel): video is always the first item with a play badge; arrow keys
+and swipe navigate; images open in a zoomable lightbox; each item has alt text or a
+caption.
+4.4 Log In and Sign Up
+Desktop: split screen. Left panel with a looping 3D render and the tagline; right panel
+with a 420 px form card. Mobile: form only.
+Fields: name (sign up), email, password with show/hide and strength meter,
+“Remember me”, Terms and Privacy checkbox on sign up. “Continue with Google”
+above a divider.
+Inline validation on blur, an error summary at the top for screen readers, and a clear
+lockout message after repeated failures.
+Supporting screens: Verify email (with resend), Forgot password, Reset password,
+success confirmations.
+4.5 List Your Product
+A four-step form with a progress bar and autosaved draft:
+1. Basics: name, brand, category, short description, expected price.
+2. Specs: fields generated from the chosen category’s schema, grouped like the product
+page.
+3. Media and links: drag-and-drop images with previews and reorder, optional video link,
+store URLs.
+4. Contact and review: submitter details, consent boxes, summary, Submit.
+Success screen explains what happens next (review within a few days, status visible in
+My Submissions). A short sidebar lists what makes a good submission.
+4.6 Contact Us
+Two columns: the form on the left (name, email, topic, message with character counter,
+optional product link, CAPTCHA), and an info card on the right (email, response time, 4
+FAQ accordions, social links). A toast and an inline confirmation appear on success.
+4.7 Admin panel
+Shell: collapsible left sidebar (Dashboard, Products, Categories, Submissions,
+Messages, Users, Settings, Audit log), top bar with search and profile.
+Probuy — Design Document (UX / UI)
+Page 8 of 11
+--- Page 9 ---
+Dashboard: stat cards, a clicks-over-time line chart by marketplace, top products
+table, stale-price and pending-review alerts.
+Products table: sortable columns, filter chips, status badges, bulk actions, inline
+publish toggle.
+Product editor: tabs (Basics, Specs, Media, Pricing and Links, Content, SEO) and a
+sticky bottom bar with Save draft, Preview, Publish. The Specs tab renders groups and
+inputs from the category schema (number with unit, select, multi-select, toggle, rich
+text). Changing category warns before replacing the form.
+Media manager: drag to reorder, mark the hero video, set the focal point on a preview,
+alt text per image, upload progress, warnings for oversized files (video over 4 MB,
+images over 500 KB after optimisation).
+Schema builder: add groups and fields, set type, unit, options and flags (required,
+filterable, comparable, show on card), with a live preview of the generated form.
+5. Component inventory
+Component Variants and states
+Button Primary, secondary, ghost, destructive; sizes S, M,
+L; loading, disabled, focus
+Input, Select, Textarea Default, focus, error, disabled; with helper text and
+counters
+Product card Default, loading skeleton, in wishlist, out of stock
+Price tile Live, manual, stale, unavailable, hidden, loading
+Badge and chip Best price, New, Featured, filter chip, status chips
+Media viewer Hero, docked, mini-player, lightbox, no-video
+fallback
+Accordion and tabs Spec groups, FAQs, editor tabs
+Filter controls Checkbox list, range slider, toggle, bottom sheet
+Feedback Toast, inline alert, empty state, error page, skeleton
+Data table Sortable, selectable rows, pagination, bulk bar
+Dropzone Idle, dragging, uploading, error, done
+Probuy — Design Document (UX / UI)
+Page 9 of 11
+--- Page 10 ---
+6. Motion specification
+Durations: 120 ms (hover, press), 200 ms (menus, toasts), 320 ms (sheets, accordions),
+scroll-linked motion follows the finger directly.
+Easing: standard cubic-bezier(0.2, 0, 0, 1) ; emphasised cubic-bezier(0.22,
+1, 0.36, 1) .
+Rules: animate transform  and opacity  only; no layout-shifting animation; pause any
+video that is off-screen or in a hidden tab; stop autoplay if the user has enabled data
+saver; disable scroll-linked animation under prefers-reduced-motion .
+7. Accessibility checklist
+Contrast at least 4.5:1 for text and 3:1 for UI components and focus rings, in both
+themes.
+Visible focus on every interactive element; logical tab order; “Skip to content” link.
+Touch targets at least 44 × 44 px.
+Video: muted by default, controls reachable by keyboard, text alternative or transcript
+for any narration; no content flashes more than three times per second.
+The scroll transition never traps focus and never hides content from keyboard or
+screen-reader users; headings follow a correct order.
+Forms: labels always visible, errors tied to fields with aria-describedby , live region
+for filter result counts.
+Prices are real text, never images. External links are announced as opening in a new
+tab.
+8. Content and microcopy
+Disclosure (near buy buttons): “Probuy may earn a commission when you buy through
+links on this page. It does not change the price you pay.”
+Stale price: “Price may have changed. Check the latest on Amazon.”
+Component Variants and states
+Stepper Wizard steps with validation status
+Probuy — Design Document (UX / UI)
+Page 10 of 11
+--- Page 11 ---
+Buttons: Explore Products, Buy on Amazon, Buy on Flipkart, List Your Product, Send
+message, Save draft, Publish.
+Empty search: “No match yet. Try a shorter search or clear a filter.”
+Errors: say what happened and what to do next, with no blame (“That email or
+password does not match. Try again or reset your password.”).
+9. Handoff and design QA
+Figma structure: Foundations (colour, type, spacing, icons), Components, Pages
+(desktop, tablet, mobile), Prototypes (hero-to-docked scroll, filters, wizard), Admin.
+Tokens: exported as CSS variables and a Tailwind theme so design and code share one
+source of truth.
+Design order: product detail page first (it carries the brand and the revenue), then
+Products, Home, Auth, List Your Product, Contact, Admin.
+QA checklist: matches tokens; all states designed; light and dark checked; 360 px and
+1440 px checked; reduced-motion variant specified; video crop tested at 1:1 and 4:5;
+disclosure present near every buy button.
+Usability test: 5 participants (3 on mobile) complete: find a laptop under ₹ 60,000,
+understand where it is cheaper, submit a product, and contact support. Fix anything
+that more than one participant stumbles on before launch.
+Probuy — Design Document (UX / UI)
+Page 11 of 11
