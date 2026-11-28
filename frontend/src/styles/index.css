@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 210 20% 98%;
+  --surface: 0 0% 100%;
+  --text: 222 47% 11%;
+  --muted: 215 16% 47%;
+  --primary: 221 83% 53%;
+  --border: 214 32% 91%;
+}
+body { margin: 0; background: hsl(var(--bg)); color: hsl(var(--text)); font-family: Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+.input { width: 100%; border: 1px solid hsl(var(--border)); border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin-top: 0.25rem; }
