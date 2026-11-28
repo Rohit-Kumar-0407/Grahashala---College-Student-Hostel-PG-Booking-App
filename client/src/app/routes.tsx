@@ -7,6 +7,8 @@ import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { StudentVerificationPage } from '@/features/profile/StudentVerificationPage';
+import { OwnerPropertiesPage } from '@/features/owner/OwnerPropertiesPage';
+import { OwnerPropertyWizardPage } from '@/features/owner/OwnerPropertyWizardPage';
 import { RequireAuth, RequireRole } from '@/features/auth/guards';
 
 export function AppRoutes() {
@@ -25,7 +27,8 @@ export function AppRoutes() {
           <Route path="/student/verification" element={<StudentVerificationPage />} />
         </Route>
         <Route element={<RequireRole roles={['owner']} />}>
-          <Route path="/owner" element={<div className="p-6">Owner dashboard (Phase 3+)</div>} />
+          <Route path="/owner" element={<OwnerPropertiesPage />} />
+          <Route path="/owner/properties/new" element={<OwnerPropertyWizardPage />} />
         </Route>
         <Route element={<RequireRole roles={['admin']} />}>
           <Route path="/admin" element={<div className="p-6">Admin console (Phase 3+)</div>} />

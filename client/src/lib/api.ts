@@ -83,4 +83,6 @@ export const api = {
   get: <T>(path: string, options?: ApiRequestOptions) => apiRequest<T>(path, { ...options, method: 'GET' }),
   post: <T>(path: string, body?: unknown, options?: ApiRequestOptions) =>
     apiRequest<T>(path, { ...options, method: 'POST', body: body === undefined ? null : JSON.stringify(body) }),
+  patch: <T>(path: string, body?: unknown, options?: ApiRequestOptions) =>
+    apiRequest<T>(path, { ...options, method: 'PATCH', body: body === undefined ? null : JSON.stringify(body) }),
 };

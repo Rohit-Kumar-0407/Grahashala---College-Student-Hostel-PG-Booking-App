@@ -10,6 +10,9 @@ import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { healthRouter } from './routes/health.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
+import { collegesRouter } from './modules/colleges/colleges.routes.js';
+import { uploadsRouter } from './modules/uploads/uploads.routes.js';
+import { propertiesRouter } from './modules/properties/properties.routes.js';
 import { generalRateLimit } from './middlewares/rateLimit.js';
 
 export function createApp() {
@@ -38,6 +41,9 @@ export function createApp() {
   app.use('/api/v1', healthRouter);
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1', usersRouter);
+  app.use('/api/v1', collegesRouter);
+  app.use('/api/v1', uploadsRouter);
+  app.use('/api/v1', propertiesRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
