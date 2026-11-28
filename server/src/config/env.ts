@@ -21,6 +21,7 @@ const envSchema = z.object({
   JWT_ACCESS_TTL: emptyToUndefined(z.string().default('15m')),
   JWT_REFRESH_TTL_DAYS: emptyToUndefined(z.coerce.number().int().positive().default(30)),
   BCRYPT_ROUNDS: emptyToUndefined(z.coerce.number().int().min(4).max(15).default(12)),
+  COOKIE_SECURE: emptyToUndefined(z.coerce.boolean().optional()),
 
   BED_HOLD_MINUTES: emptyToUndefined(z.coerce.number().int().positive().default(15)),
   PAYMENT_REVIEW_WINDOW_HOURS: emptyToUndefined(z.coerce.number().int().positive().default(24)),
