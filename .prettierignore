@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+coverage
+.git
+.gsd
+.agents
+.agent
+scripts
+package-lock.json
