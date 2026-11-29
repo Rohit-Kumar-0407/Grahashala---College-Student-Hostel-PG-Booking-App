@@ -16,6 +16,8 @@ import { propertiesRouter } from './modules/properties/properties.routes.js';
 import { publicPropertiesRouter } from './modules/properties/public.properties.routes.js';
 import { roomsRouter } from './modules/rooms/rooms.routes.js';
 import { bedsRouter } from './modules/beds/beds.routes.js';
+import { bookingsRouter } from './modules/bookings/bookings.routes.js';
+import { ownerBookingsRouter } from './modules/bookings/owner.bookings.routes.js';
 import { generalRateLimit } from './middlewares/rateLimit.js';
 
 export function createApp() {
@@ -38,11 +40,10 @@ export function createApp() {
   app.use('/api/v1', publicPropertiesRouter);
   app.use('/api/v1', roomsRouter);
   app.use('/api/v1', bedsRouter);
+  app.use('/api/v1', bookingsRouter);
+  app.use('/api/v1', ownerBookingsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;
 }
-
-
-

@@ -11,6 +11,9 @@ import { ProfilePage } from '@/features/profile/ProfilePage.jsx';
 import { StudentVerificationPage } from '@/features/profile/StudentVerificationPage.jsx';
 import { OwnerPropertiesPage } from '@/features/owner/OwnerPropertiesPage.jsx';
 import { OwnerPropertyWizardPage } from '@/features/owner/OwnerPropertyWizardPage.jsx';
+import { OwnerBookingsPage } from '@/features/owner/OwnerBookingsPage.jsx';
+import { BookingDetailPage } from '@/features/booking/BookingDetailPage.jsx';
+import { StudentBookingsPage } from '@/features/booking/StudentBookingsPage.jsx';
 import { RequireAuth, RequireRole } from '@/features/auth/guards.jsx';
 
 export function AppRoutes() {
@@ -26,12 +29,15 @@ export function AppRoutes() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<RequireAuth />}>
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/bookings/:id" element={<BookingDetailPage />} />
         <Route element={<RequireRole roles={['student']} />}>
           <Route path="/student/verification" element={<StudentVerificationPage />} />
+          <Route path="/student/bookings" element={<StudentBookingsPage />} />
         </Route>
         <Route element={<RequireRole roles={['owner']} />}>
           <Route path="/owner" element={<OwnerPropertiesPage />} />
           <Route path="/owner/properties/new" element={<OwnerPropertyWizardPage />} />
+          <Route path="/owner/bookings" element={<OwnerBookingsPage />} />
         </Route>
         <Route element={<RequireRole roles={['admin']} />}>
           <Route path="/admin" element={<div className="p-6">Admin console (Phase 3+)</div>} />

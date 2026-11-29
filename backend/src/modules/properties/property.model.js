@@ -13,6 +13,7 @@ const propertySchema = new mongoose.Schema({
   parking: { type: String, enum: ['bike', 'car', 'both', 'none'], default: 'none' }, customFacilities: { type: [String], default: [] },
   photos: { type: [String], default: [] },
   payee: { upiId: String, payeeName: String, qrPublicId: String },
+  payeeUpiId: String, payeeName: String,
   bookingAmount: { type: Number, default: 0 },
   status: { type: String, enum: ['draft', 'pending_review', 'published', 'rejected', 'unpublished'], default: 'draft', index: true },
   rejectionReason: String,
@@ -24,3 +25,4 @@ const propertySchema = new mongoose.Schema({
 propertySchema.index({ location: '2dsphere' });
 propertySchema.index({ status: 1, category: 1, type: 1, 'priceRange.minRent': 1 });
 export const PropertyModel = mongoose.model('Property', propertySchema);
+
