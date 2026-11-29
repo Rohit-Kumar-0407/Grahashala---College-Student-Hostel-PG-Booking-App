@@ -43,4 +43,6 @@ export const api = {
   get: (path, options) => apiRequest(path, { ...options, method: 'GET' }),
   post: (path, body, options) => apiRequest(path, { ...options, method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) }),
   patch: (path, body, options) => apiRequest(path, { ...options, method: 'PATCH', body: body === undefined ? undefined : JSON.stringify(body) }),
+  delete: (path, options) => apiRequest(path, { ...options, method: 'DELETE' }),
 };
+
