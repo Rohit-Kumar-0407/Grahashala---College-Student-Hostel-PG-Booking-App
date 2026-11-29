@@ -24,6 +24,11 @@ const bookingSchema = new mongoose.Schema({
   rejectionReason: String,
   cancelledAt: Date,
   idempotencyKey: String,
+  reminders: {
+    holdExpiringSentAt: Date,
+    ownerReminderSentAt: Date,
+    adminAlertSentAt: Date,
+  },
 }, { timestamps: true });
 
 bookingSchema.index({ studentId: 1, status: 1 });

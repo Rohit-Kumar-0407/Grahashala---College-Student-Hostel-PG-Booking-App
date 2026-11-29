@@ -19,6 +19,7 @@ import { bedsRouter } from './modules/beds/beds.routes.js';
 import { bookingsRouter } from './modules/bookings/bookings.routes.js';
 import { ownerBookingsRouter } from './modules/bookings/owner.bookings.routes.js';
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
+import { adminRouter } from './modules/admin/admin.routes.js';
 import { generalRateLimit } from './middlewares/rateLimit.js';
 
 export function createApp() {
@@ -44,10 +45,13 @@ export function createApp() {
   app.use('/api/v1', bookingsRouter);
   app.use('/api/v1', ownerBookingsRouter);
   app.use('/api/v1', notificationsRouter);
+  app.use('/api/v1', adminRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;
 }
+
+
 
 

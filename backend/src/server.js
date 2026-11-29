@@ -5,6 +5,7 @@ import { env, EnvValidationError, loadDotEnvFile, loadEnv } from './config/env.j
 import { logger } from './lib/logger.js';
 import { initRealtime } from './lib/realtime.js';
 import { expireStaleBookings } from './modules/bookings/booking.service.js';
+import { runBookingReminderJobs } from './jobs/bookingReminders.js';
 
 async function main() {
   loadDotEnvFile();
@@ -16,6 +17,7 @@ async function main() {
   logger.info({ db: dbStatus }, 'Database status');
   if (dbStatus.connected) {
     setInterval(() => { expireStaleBookings().catch((err) => logger.warn({ err }, 'Booking expiry job failed')); }, 60_000);
+    setInterval(() => { runBookingReminderJobs().catch((err) => logger.warn({ err }, 'Booking reminder job failed')); }, 15 * 60_000);
   }
   server.listen(env.PORT, () => logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Grahashala API listening'));
 }

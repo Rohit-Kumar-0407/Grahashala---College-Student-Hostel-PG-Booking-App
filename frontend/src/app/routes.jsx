@@ -15,6 +15,7 @@ import { OwnerBookingsPage } from '@/features/owner/OwnerBookingsPage.jsx';
 import { BookingDetailPage } from '@/features/booking/BookingDetailPage.jsx';
 import { StudentBookingsPage } from '@/features/booking/StudentBookingsPage.jsx';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage.jsx';
+import { AdminAttentionPage } from '@/features/admin/AdminAttentionPage.jsx';
 import { RequireAuth, RequireRole } from '@/features/auth/guards.jsx';
 
 export function AppRoutes() {
@@ -42,10 +43,11 @@ export function AppRoutes() {
           <Route path="/owner/bookings" element={<OwnerBookingsPage />} />
         </Route>
         <Route element={<RequireRole roles={['admin']} />}>
-          <Route path="/admin" element={<div className="p-6">Admin console (Phase 3+)</div>} />
+          <Route path="/admin" element={<AdminAttentionPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
+
