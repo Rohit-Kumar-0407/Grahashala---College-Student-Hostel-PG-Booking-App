@@ -6,10 +6,11 @@ import { AppError } from '../../middlewares/errorHandler.js';
 import { BookingModel } from '../bookings/booking.model.js';
 import { PaymentModel } from '../payments/payment.model.js';
 import { BedModel } from '../beds/bed.model.js';
-import { recomputeProperty } from '../properties/properties.service.js';
+import { recomputeProperty } from '../properties/properties.realtime.js';
 import { writeAuditLog } from '../audit/audit.service.js';
 import { expireStaleBookings } from '../bookings/booking.service.js';
 import { createNotification } from '../notifications/notifications.service.js';
+import { emitToUser } from '../../lib/realtime.js';
 
 export const ownerBookingsRouter = Router();
 
@@ -30,6 +31,9 @@ ownerBookingsRouter.post('/owner/bookings/:id/payment/confirm', requireAuth, req
   await BedModel.updateOne({ _id: b.bedId, bookingId: b._id }, { $set: { status: 'booked' }, $unset: { holdExpiresAt: 1 } });
   await recomputeProperty(String(b.propertyId));
   await writeAuditLog({ actorId: req.user.id, actorRole: 'owner', action: 'payment.confirmed', entityType: 'booking', entityId: String(b._id), summary: `Payment confirmed for ${b.code}` }).catch(() => {});
+  const payload = { bookingId: String(b._id), status: b.status, code: b.code };
+  emitToUser(String(b.studentId), 'booking:updated', payload);
+  emitToUser(String(b.ownerId), 'booking:updated', payload);
   await createNotification({ userId: b.studentId, type: 'payment.confirmed', title: `Booking ${b.code} confirmed`, body: `Your payment was confirmed by the owner.`, data: { bookingId: String(b._id) } }).catch(() => {});
   res.json({ data: { id: String(b._id), status: b.status } });
 });
@@ -43,6 +47,9 @@ ownerBookingsRouter.post('/owner/bookings/:id/payment/reject', requireAuth, requ
   if (payment) { payment.status = 'rejected'; payment.rejectedAt = new Date(); payment.rejectionReason = req.body.reason; await payment.save(); }
   b.status = 'rejected'; b.rejectedAt = new Date(); b.rejectionReason = req.body.reason; await b.save();
   await writeAuditLog({ actorId: req.user.id, actorRole: 'owner', action: 'payment.rejected', entityType: 'booking', entityId: String(b._id), summary: `Payment rejected for ${b.code}` }).catch(() => {});
+  const payload = { bookingId: String(b._id), status: b.status, code: b.code };
+  emitToUser(String(b.studentId), 'booking:updated', payload);
+  emitToUser(String(b.ownerId), 'booking:updated', payload);
   await createNotification({ userId: b.studentId, type: 'payment.rejected', title: `Payment rejected for ${b.code}`, body: req.body.reason, data: { bookingId: String(b._id) } }).catch(() => {});
   res.json({ data: { id: String(b._id), status: b.status } });
 });

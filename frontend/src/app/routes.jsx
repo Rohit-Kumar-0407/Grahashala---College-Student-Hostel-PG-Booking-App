@@ -14,6 +14,7 @@ import { OwnerPropertyWizardPage } from '@/features/owner/OwnerPropertyWizardPag
 import { OwnerBookingsPage } from '@/features/owner/OwnerBookingsPage.jsx';
 import { BookingDetailPage } from '@/features/booking/BookingDetailPage.jsx';
 import { StudentBookingsPage } from '@/features/booking/StudentBookingsPage.jsx';
+import { NotificationsPage } from '@/features/notifications/NotificationsPage.jsx';
 import { RequireAuth, RequireRole } from '@/features/auth/guards.jsx';
 
 export function AppRoutes() {
@@ -29,6 +30,7 @@ export function AppRoutes() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<RequireAuth />}>
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/bookings/:id" element={<BookingDetailPage />} />
         <Route element={<RequireRole roles={['student']} />}>
           <Route path="/student/verification" element={<StudentVerificationPage />} />

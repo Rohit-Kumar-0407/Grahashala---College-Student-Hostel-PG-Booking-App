@@ -20,8 +20,13 @@ export function ProfilePage() {
           <div><span className="text-[hsl(var(--muted))]">Email:</span> {user.email}</div>
           <div><span className="text-[hsl(var(--muted))]">Role:</span> {user.role}</div>
           <div><span className="text-[hsl(var(--muted))]">Email verified:</span> {String(user.emailVerified)}</div>
-          {user.role === 'student' && <Link to="/student/verification" className="mt-3 inline-block underline">Student verification</Link>}
-          {user.role === 'owner' && <Link to="/owner" className="mt-3 inline-block underline">Owner properties</Link>}
+          <div className="mt-3 flex flex-wrap gap-3">
+            {user.role === 'student' && <Link to="/student/verification" className="underline">Student verification</Link>}
+            {user.role === 'student' && <Link to="/student/bookings" className="underline">My bookings</Link>}
+            {user.role === 'owner' && <Link to="/owner" className="underline">Owner properties</Link>}
+            {user.role === 'owner' && <Link to="/owner/bookings" className="underline">Owner bookings</Link>}
+            <Link to="/notifications" className="underline">Notifications</Link>
+          </div>
         </div>
       )}
     </main>

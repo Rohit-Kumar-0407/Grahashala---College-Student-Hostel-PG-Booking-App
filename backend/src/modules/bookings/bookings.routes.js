@@ -8,9 +8,10 @@ import { PaymentModel } from '../payments/payment.model.js';
 import { BedModel } from '../beds/bed.model.js';
 import { createBooking, buildUpiLink, expireStaleBookings } from './booking.service.js';
 import { env } from '../../config/env.js';
-import { recomputeProperty } from '../properties/properties.service.js';
+import { recomputeProperty } from '../properties/properties.realtime.js';
 import { writeAuditLog } from '../audit/audit.service.js';
 import { createNotification } from '../notifications/notifications.service.js';
+import { emitToUser } from '../../lib/realtime.js';
 
 export const bookingsRouter = Router();
 const createSchema = z.object({ bedId: z.string().min(1), moveInDate: z.string().min(1), durationMonths: z.coerce.number().int().min(1).max(24).optional() });
@@ -68,6 +69,9 @@ bookingsRouter.post('/bookings/:id/payment', requireAuth, requireRole('student')
   b.holdExpiresAt = b.reviewExpiresAt;
   await b.save();
   await writeAuditLog({ actorId: req.user.id, actorRole: 'student', action: 'payment.submitted', entityType: 'booking', entityId: String(b._id), summary: `UTR submitted for ${b.code}` }).catch(() => {});
+  const payload = { bookingId: String(b._id), status: b.status, code: b.code };
+  emitToUser(String(b.studentId), 'booking:updated', payload);
+  emitToUser(String(b.ownerId), 'booking:updated', payload);
   await createNotification({ userId: b.ownerId, type: 'payment.submitted', title: `Payment submitted for ${b.code}`, body: `Review and confirm/reject the UTR.`, data: { bookingId: String(b._id) } }).catch(() => {});
   res.json({ data: { id: String(b._id), status: b.status } });
 });
@@ -83,6 +87,9 @@ bookingsRouter.post('/bookings/:id/cancel', requireAuth, async (req, res) => {
   b.status = 'cancelled'; b.cancelledAt = new Date(); await b.save();
   await BedModel.updateOne({ _id: b.bedId, bookingId: b._id }, { $set: { status: 'available' }, $unset: { holdExpiresAt: 1, bookingId: 1 } });
   await recomputeProperty(String(b.propertyId));
+  const payload = { bookingId: String(b._id), status: b.status, code: b.code };
+  emitToUser(String(b.studentId), 'booking:updated', payload);
+  emitToUser(String(b.ownerId), 'booking:updated', payload);
   await createNotification({ userId: b.studentId, type: 'booking.cancelled', title: `Booking ${b.code} cancelled`, body: `Booking was cancelled.`, data: { bookingId: String(b._id) } }).catch(() => {});
   await createNotification({ userId: b.ownerId, type: 'booking.cancelled', title: `Booking ${b.code} cancelled`, body: `Booking was cancelled.`, data: { bookingId: String(b._id) } }).catch(() => {});
   res.json({ data: { id: String(b._id), status: b.status } });
