@@ -11,6 +11,7 @@ import { PropertyModel } from '../properties/property.model.js';
 import { UserModel } from '../users/user.model.js';
 import { recomputeProperty } from '../properties/properties.service.js';
 import { writeAuditLog } from '../audit/audit.service.js';
+import { createNotification } from '../notifications/notifications.service.js';
 
 const nano = customAlphabet('23456789ABCDEFGHJKLMNPQRSTUVWXYZ', 6);
 
@@ -55,6 +56,7 @@ export async function expireStaleBookings(now = new Date()) {
     if (res.modifiedCount) {
       await BedModel.updateOne({ _id: b.bedId, bookingId: b._id }, { $set: { status: 'available' }, $unset: { holdExpiresAt: 1, bookingId: 1 } });
       await recomputeProperty(String(b.propertyId));
+      await createNotification({ userId: b.studentId, type: 'booking.expired', title: `Booking ${b.code} expired`, body: `Your booking hold for ${b.code} expired.`, data: { bookingId: String(b._id) } }).catch(() => {});
     }
   }
   return stale.length;
@@ -165,6 +167,8 @@ export async function createBooking({ studentId, bedId, moveInDate, durationMont
       : await createBookingFallback({ studentId, bedId, property, room, moveIn, durationMonths, payee, idempotencyKey });
     await recomputeProperty(String(property._id));
     await writeAuditLog({ actorId: studentId, actorRole: 'student', action: 'booking.created', entityType: 'booking', entityId: String(result._id), summary: `Booking ${result.code} created` }).catch(() => {});
+    await createNotification({ userId: result.studentId, type: 'booking.created', title: `Booking ${result.code} created`, body: `Complete payment before hold expires.`, data: { bookingId: String(result._id) } }).catch(() => {});
+    await createNotification({ userId: result.ownerId, type: 'booking.created.owner', title: `New booking ${result.code}`, body: `A student started a booking for your property.`, data: { bookingId: String(result._id) } }).catch(() => {});
     return result;
   } catch (err) {
     if (isDuplicateKey(err)) {
