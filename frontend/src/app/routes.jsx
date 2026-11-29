@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { HomePage } from '@/features/home/HomePage.jsx';
+import { SearchPage } from '@/features/search/SearchPage.jsx';
+import { PropertyDetailPage } from '@/features/property/PropertyDetailPage.jsx';
 import { LoginPage } from '@/features/auth/LoginPage.jsx';
 import { RegisterPage } from '@/features/auth/RegisterPage.jsx';
 import { VerifyEmailPage } from '@/features/auth/VerifyEmailPage.jsx';
@@ -15,6 +17,8 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/search" element={<SearchPage />} />
+      <Route path="/properties/:id" element={<PropertyDetailPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />

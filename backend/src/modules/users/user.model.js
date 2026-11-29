@@ -5,6 +5,12 @@ const studentSchema = new mongoose.Schema({
   verificationMethod: { type: String, enum: ['college_email', 'id_card'] },
   collegeEmail: String,
   collegeId: { type: mongoose.Schema.Types.ObjectId, ref: 'College' },
+  year: String,
+  gender: { type: String, enum: ['male', 'female', 'other'] },
+  budgetMin: Number,
+  budgetMax: Number,
+  moveInDate: Date,
+  onboardingComplete: { type: Boolean, default: false },
 }, { _id: false });
 
 const ownerSchema = new mongoose.Schema({
