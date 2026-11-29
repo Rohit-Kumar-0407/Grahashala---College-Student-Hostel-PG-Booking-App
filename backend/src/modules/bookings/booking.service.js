@@ -60,6 +60,10 @@ export async function expireStaleBookings(now = new Date()) {
   return stale.length;
 }
 
+function isDuplicateKey(err) {
+  return err?.code === 11000;
+}
+
 async function createBookingTransactional({ studentId, bedId, property, room, moveIn, durationMonths, payee, idempotencyKey }) {
   const session = await mongoose.startSession();
   try {
@@ -124,8 +128,8 @@ async function createBookingFallback({ studentId, bedId, property, room, moveIn,
     await claimed.save();
     await PaymentModel.create({ bookingId: booking._id, studentId, ownerId: property.ownerId, provider: 'manual_upi_qr', status: 'awaiting', amount: bookingAmount, payee });
   } catch (err) {
-    await BookingModel.deleteOne({ _id: booking._id });
-    await BedModel.updateOne({ _id: claimed._id }, { $set: { status: 'available' }, $unset: { holdExpiresAt: 1, bookingId: 1 } });
+    await BookingModel.deleteOne({ _id: booking._id }).catch(() => {});
+    await BedModel.updateOne({ _id: claimed._id }, { $set: { status: 'available' }, $unset: { holdExpiresAt: 1, bookingId: 1 } }).catch(() => {});
     throw err;
   }
   return booking.toObject();
@@ -160,12 +164,16 @@ export async function createBooking({ studentId, bedId, moveInDate, durationMont
       ? await createBookingTransactional({ studentId, bedId, property, room, moveIn, durationMonths, payee, idempotencyKey })
       : await createBookingFallback({ studentId, bedId, property, room, moveIn, durationMonths, payee, idempotencyKey });
     await recomputeProperty(String(property._id));
-    await writeAuditLog({ actorId: studentId, actorRole: 'student', action: 'booking.created', entityType: 'booking', entityId: String(result._id), summary: `Booking ${result.code} created` });
+    await writeAuditLog({ actorId: studentId, actorRole: 'student', action: 'booking.created', entityType: 'booking', entityId: String(result._id), summary: `Booking ${result.code} created` }).catch(() => {});
     return result;
   } catch (err) {
-    if (idempotencyKey && err?.code === 11000) {
-      const existing = await BookingModel.findOne({ studentId, idempotencyKey }).lean();
-      if (existing) return existing;
+    if (isDuplicateKey(err)) {
+      if (idempotencyKey) {
+        const existing = await BookingModel.findOne({ studentId, idempotencyKey }).lean();
+        if (existing) return existing;
+      }
+      const active = await BookingModel.findOne({ studentId, status: { $in: ['pending_payment', 'payment_submitted'] } }).lean();
+      if (active) throw new AppError(409, 'ACTIVE_BOOKING_EXISTS', 'You already have an active booking');
     }
     throw err;
   }
